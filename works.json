@@ -1,4 +1,23 @@
 {
-  "schema_version": 2,
-  "works": []
+  "schema_version": 3,
+  "works": [
+    {
+      "id": "P0001",
+      "source_number": 1,
+      "food_name": "銷魂鴨肉飯",
+      "source_filename": "1_銷魂鴨肉飯.jpg",
+      "title": "銷魂鴨肉飯",
+      "status": "copy_draft",
+      "created_at": "2026-12-05",
+      "style_id": "STYLE-UNCONFIRMED",
+      "copy_version": "v01",
+      "styled_image_version": "",
+      "poster_version": "",
+      "original_photo": "original_photos/1_銷魂鴨肉飯.jpg",
+      "copy_file": "poster_copy/1_銷魂鴨肉飯_copy_v01.md",
+      "styled_image": "",
+      "poster_file": "",
+      "notes": "已自動擷取檔名編號及食物名稱，文案草稿已建立；固定風格待使用者確認"
+    }
+  ]
 }
