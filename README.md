@@ -47,3 +47,12 @@ python -m http.server 8000
 ```
 
 接著開啟 `http://localhost:8000`。也可以使用 VS Code Live Server。
+
+## 固定風格與試驗稿管理
+
+- `STYLE-01`：高寫實手繪美食插畫風格草案，尚待確認。
+- `style_tests/STYLE-01/`：保存風格測試稿，僅供比較，不是最終海報。
+- `styled_images/`：保存通過風格確認後的正式風格化中間圖片。
+- `final_posters/`：只保存已完成排版及檢查的正式 PNG 海報。
+
+未獲使用者明確確認前，不得將 STYLE-01 標記為正式核准，也不得將測試圖當成最終作品。
