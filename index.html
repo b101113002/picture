@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e8">
+  <meta name="description" content="Food Poster Studio｜食物照片、海報文案與手繪風格海報作品集">
+  <title>Food Poster Studio｜作品檢視</title>
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --paper-deep: #e9e1d3;
+      --ink: #25251f;
+      --muted: #777468;
+      --line: #d9d1c3;
+      --accent: #a65336;
+      --accent-soft: #f0dfd4;
+      --card: #fffdf8;
+      --green: #64725a;
+      --shadow: 0 14px 36px rgba(57, 45, 29, .08);
+      font-family: Inter, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, rgba(166,83,54,.07), transparent 24rem),
+        var(--paper);
+      min-height: 100vh;
+    }
+    button, input { font: inherit; }
+    .shell { width: min(1440px, calc(100% - 48px)); margin: 0 auto; }
+    header { padding: 34px 0 26px; border-bottom: 1px solid var(--line); }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand-mark {
+      display:grid; place-items:center; width:42px; height:42px; border-radius:50%;
+      color:#fff8ef; background:var(--ink); font-family:Georgia,serif; font-size:21px;
+    }
+    .eyebrow { color:var(--accent); font-size:10px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { margin:5px 0 0; font-family:Georgia, "Noto Serif TC", serif; font-size:clamp(25px,4vw,39px); letter-spacing:-.04em; }
+    .top-actions { display:flex; gap:9px; align-items:center; }
+    .button {
+      border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink);
+      padding:10px 15px; cursor:pointer; font-size:12px; font-weight:700;
+    }
+    .button:hover { border-color:var(--accent); color:var(--accent); }
+    .intro { display:flex; justify-content:space-between; align-items:end; gap:24px; padding:23px 0 26px; }
+    .intro p { margin:0; max-width:630px; color:var(--muted); line-height:1.8; font-size:13px; }
+    .stats { display:flex; gap:26px; flex-shrink:0; }
+    .stat strong { display:block; font-family:Georgia,serif; font-size:25px; font-weight:500; }
+    .stat span { font-size:10px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
+    .toolbar { display:flex; gap:12px; align-items:center; justify-content:space-between; padding:16px 0; border-top:1px solid var(--line); }
+    .section-label { font-size:11px; text-transform:uppercase; letter-spacing:.16em; font-weight:800; }
+    .search {
+      width:min(300px, 55vw); border:1px solid var(--line); border-radius:999px; padding:10px 15px;
+      outline:none; color:var(--ink); background:rgba(255,253,248,.8); font-size:12px;
+    }
+    .search:focus { border-color:var(--accent); }
+    #status { color:var(--muted); font-size:11px; margin-left:auto; margin-right:12px; }
+    .works { display:grid; gap:18px; padding:8px 0 60px; }
+    .work-card { background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); }
+    .work-head { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:15px 19px; border-bottom:1px solid var(--line); }
+    .work-title { display:flex; align-items:baseline; gap:10px; min-width:0; }
+    .work-id { color:var(--accent); font:700 11px/1 Georgia,serif; letter-spacing:.08em; }
+    .work-name { font-size:14px; font-weight:800; overflow-wrap:anywhere; }
+    .work-meta { color:var(--muted); font-size:10px; white-space:nowrap; }
+    .status-pill { border-radius:999px; padding:6px 10px; background:var(--paper); color:var(--muted); font-size:10px; white-space:nowrap; }
+    .status-pill.ready { color:#40533b; background:#e7ecdf; }
+    .triptych { display:grid; grid-template-columns:1fr 1fr 1fr; }
+    .panel { min-width:0; padding:16px; border-right:1px solid var(--line); }
+    .panel:last-child { border-right:0; }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .panel-head h3 { font-size:10px; letter-spacing:.16em; text-transform:uppercase; margin:0; }
+    .panel-head span { color:var(--muted); font:11px Georgia,serif; }
+    .media-frame {
+      min-height:260px; aspect-ratio:4/5; display:grid; place-items:center; overflow:hidden;
+      background:linear-gradient(145deg,#f0eadf,#e9e1d4); border-radius:9px; position:relative;
+    }
+    .media-frame img { display:block; width:100%; height:100%; max-height:570px; object-fit:contain; }
+    .media-frame.poster img { object-fit:contain; background:#eee7dc; }
+    .placeholder { padding:22px; text-align:center; color:var(--muted); }
+    .placeholder b { display:block; color:var(--ink); font:italic 22px Georgia,serif; margin-bottom:9px; }
+    .placeholder small { font-size:10px; line-height:1.7; }
+    .copy-box {
+      min-height:260px; padding:20px; border-radius:9px; background:#f8f4ec;
+      border:1px solid #ebe4d8; white-space:pre-wrap; overflow-wrap:anywhere;
+      color:#514d43; font:12px/1.9 "Noto Serif TC", "Microsoft JhengHei", serif;
+    }
+    .copy-box.empty { display:grid; place-items:center; text-align:center; color:#999386; font-family:inherit; }
+    .file-caption { display:block; margin-top:10px; color:var(--muted); font-size:10px; overflow-wrap:anywhere; }
+    .empty-state, .error-state {
+      text-align:center; padding:78px 20px; border:1px dashed #c9bead; border-radius:16px;
+      color:var(--muted); background:rgba(255,253,248,.45);
+    }
+    .empty-state .ornament { font:38px Georgia,serif; color:var(--accent); margin-bottom:13px; }
+    .empty-state h2 { color:var(--ink); font:24px Georgia,serif; margin:0 0 9px; }
+    .empty-state p, .error-state p { font-size:12px; line-height:1.8; margin:0; }
+    footer { padding:20px 0 35px; border-top:1px solid var(--line); color:var(--muted); font-size:10px; display:flex; justify-content:space-between; gap:15px; }
+    footer a { color:var(--accent); text-decoration:none; }
+    @media (max-width:850px) {
+      .triptych { grid-template-columns:1fr; }
+      .panel { border-right:0; border-bottom:1px solid var(--line); }
+      .panel:last-child { border-bottom:0; }
+      .media-frame { min-height:200px; max-height:460px; aspect-ratio:4/3; }
+      .work-head { align-items:flex-start; }
+      .work-title { flex-wrap:wrap; gap:7px; }
+    }
+    @media (max-width:600px) {
+      .shell { width:min(100% - 28px,1440px); }
+      header { padding-top:22px; }
+      .topline, .intro, .toolbar, footer { align-items:flex-start; flex-direction:column; }
+      .top-actions { width:100%; }
+      .top-actions .button { flex:1; }
+      .intro { gap:17px; }
+      .stats { gap:22px; }
+      #status { margin:0; }
+      .search { width:100%; }
+      .work-meta { white-space:normal; text-align:right; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell">
+      <div class="topline">
+        <div class="brand">
+          <div class="brand-mark">F.</div>
+          <div>
+            <div class="eyebrow">Food Poster Studio / Archive</div>
+            <h1>食物海報作品集</h1>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="button" id="reloadButton" type="button">↻ 重新載入作品</button>
+          <a class="button" href="agent.md" target="_blank" rel="noopener">閱讀 Agent 規格 ↗</a>
+        </div>
+      </div>
+      <div class="intro">
+        <p>每件作品以相同編號串連原始照片、海報文案與最終 PNG。從食物本身出發，逐次累積並比較不同作品；尚未完成的素材也會保留欄位，不會被誤認為成品。</p>
+        <div class="stats">
+          <div class="stat"><strong id="totalCount">—</strong><span>作品總數</span></div>
+          <div class="stat"><strong id="readyCount">—</strong><span>完成海報</span></div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="section-label">作品紀錄 / Works</div>
+        <span id="status" role="status" aria-live="polite">正在讀取作品清單…</span>
+        <input id="searchInput" class="search" type="search" placeholder="搜尋作品編號、菜名或標題…" aria-label="搜尋作品">
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="works" class="works" aria-live="polite">
+      <div class="empty-state"><div class="ornament">✳</div><h2>正在整理作品</h2><p>讀取作品索引中……</p></div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <span>FOOD POSTER STUDIO · A VISUAL ARCHIVE OF EVERY DISH</span>
+    <span>資料來源：<a href="works.json" target="_blank" rel="noopener">works.json</a></span>
+  </footer>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    let allWorks = [];
+
+    const labels = {
+      draft: "草稿中",
+      copy_ready: "文案已備妥",
+      poster_ready: "海報已完成",
+      needs_review: "待檢查",
+      archived: "已封存"
+    };
+
+    function safePath(path) {
+      if (typeof path !== "string" || !path.trim()) return "";
+      const normalized = path.trim().replace(/\\/g, "/");
+      if (normalized.startsWith("/") || normalized.includes("://") ||
+          normalized.split("/").some(part => part === "..")) return "";
+      return normalized.split("/").map(encodeURIComponent).join("/");
+    }
+
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+
+    function addPlaceholder(frame, heading, detail) {
+      const placeholder = element("div", "placeholder");
+      placeholder.append(element("b", "", heading));
+      placeholder.append(element("small", "", detail));
+      frame.append(placeholder);
+    }
+
+    function addImage(frame, path, alt, missingHeading, missingDetail, className) {
+      const safe = safePath(path);
+      if (!safe) {
+        addPlaceholder(frame, missingHeading, missingDetail);
+        return;
+      }
+      const img = document.createElement("img");
+      img.alt = alt;
+      img.loading = "lazy";
+      img.src = safe;
+      img.addEventListener("error", () => {
+        frame.replaceChildren();
+        addPlaceholder(frame, "尚未找到檔案", missingDetail);
+      }, { once: true });
+      frame.append(img);
+    }
+
+    async function addCopy(panel, path) {
+      const safe = safePath(path);
+      const box = element("div", "copy-box");
+      if (!safe) {
+        box.classList.add("empty");
+        box.textContent = "尚未建立文案檔";
+        panel.append(box);
+        return;
+      }
+      box.textContent = "正在讀取文案…";
+      panel.append(box);
+      try {
+        const response = await fetch(safe, { cache: "no-store" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const content = await response.text();
+        box.textContent = content.trim() || "文案檔目前是空白的。";
+      } catch (error) {
+        box.textContent = "文案檔尚未建立或無法讀取。\n請確認 works.json 中的 copy_file 路徑，以及 poster_copy 資料夾內的檔案。";
+        box.classList.add("empty");
+      }
+    }
+
+    function createPanel(title, index, fileName) {
+      const panel = element("section", "panel");
+      const head = element("div", "panel-head");
+      head.append(element("h3", "", title));
+      head.append(element("span", "", "0" + index));
+      panel.append(head);
+      return { panel, fileName };
+    }
+
+    async function createCard(work) {
+      const card = element("article", "work-card");
+      const head = element("div", "work-head");
+      const titleGroup = element("div", "work-title");
+      titleGroup.append(element("span", "work-id", work.id || "NO-ID"));
+      titleGroup.append(element("span", "work-name", work.title || work.dish_name || "未命名作品"));
+      head.append(titleGroup);
+
+      const meta = element("div", "work-meta", [work.version || "", work.created_at || ""].filter(Boolean).join(" · "));
+      head.append(meta);
+      const status = element("span", "status-pill" + (work.status === "poster_ready" ? " ready" : ""), labels[work.status] || work.status || "未設定");
+      head.append(status);
+      card.append(head);
+
+      const triptych = element("div", "triptych");
+
+      const original = createPanel("Original Photo", 1);
+      const originalFrame = element("div", "media-frame");
+      addImage(originalFrame, work.original_photo, "原始食物照片：" + (work.dish_name || work.title || work.id), "原始照片待加入", "將原始照片放入 original_photos/，並在 works.json 填入路徑。");
+      original.panel.append(originalFrame);
+      original.panel.append(element("span", "file-caption", work.original_photo || "尚未設定原圖路徑"));
+      triptych.append(original.panel);
+
+      const copy = createPanel("Poster Copy", 2);
+      await addCopy(copy.panel, work.copy_file);
+      copy.panel.append(element("span", "file-caption", work.copy_file || "尚未設定文案路徑"));
+      triptych.append(copy.panel);
+
+      const poster = createPanel("Final Poster · PNG", 3);
+      const posterFrame = element("div", "media-frame poster");
+      addImage(posterFrame, work.poster_file, "最終海報：" + (work.title || work.id), "海報尚未生成", work.status === "poster_ready" ? "請檢查 final_posters/ 內的檔案路徑。" : "固定海報風格確認後，再生成 PNG 成品。");
+      poster.panel.append(posterFrame);
+      poster.panel.append(element("span", "file-caption", work.poster_file || "尚未設定海報檔案（PNG）"));
+      triptych.append(poster.panel);
+
+      card.append(triptych);
+      if (work.notes) {
+        const note = element("div", "file-caption", "備註：" + work.notes);
+        note.style.padding = "0 18px 15px";
+        card.append(note);
+      }
+      return card;
+    }
+
+    function showEmpty(message, detail) {
+      const state = element("div", "empty-state");
+      state.append(element("div", "ornament", "✳"));
+      state.append(element("h2", "", message));
+      state.append(element("p", "", detail));
+      $("#works").replaceChildren(state);
+    }
+
+    async function render() {
+      const query = $("#searchInput").value.trim().toLocaleLowerCase();
+      const visible = allWorks.filter(work =>
+        [work.id, work.title, work.dish_name, work.notes].filter(Boolean).join(" ").toLocaleLowerCase().includes(query)
+      );
+      $("#totalCount").textContent = String(allWorks.length);
+      $("#readyCount").textContent = String(allWorks.filter(work => work.status === "poster_ready" && safePath(work.poster_file)).length);
+      if (!visible.length) {
+        showEmpty(allWorks.length ? "找不到符合的作品" : "第一張美食海報，從這裡開始", allWorks.length ? "試試其他編號或餐點名稱。" : "目前作品清單是空的。將照片放入 original_photos/，文案放入 poster_copy/，海報放入 final_posters/，再新增 works.json 紀錄。");
+        return;
+      }
+      $("#works").replaceChildren();
+      for (const work of visible) {
+        $("#works").append(await createCard(work));
+      }
+    }
+
+    async function loadWorks() {
+      $("#status").textContent = "正在讀取 works.json…";
+      try {
+        const response = await fetch("works.json?cache=" + Date.now(), { cache: "no-store" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const data = await response.json();
+        if (!data || !Array.isArray(data.works)) throw new Error("works.json 格式錯誤：需要 works 陣列。");
+        allWorks = data.works;
+        $("#status").textContent = "索引已更新 · " + new Date().toLocaleString("zh-TW");
+        await render();
+      } catch (error) {
+        allWorks = [];
+        $("#totalCount").textContent = "0";
+        $("#readyCount").textContent = "0";
+        $("#status").textContent = "讀取失敗";
+        showEmpty("無法讀取作品清單", error.message + "。若直接以 file:// 開啟，請改用 GitHub Pages 或本機伺服器（例如 VS Code Live Server）。");
+      }
+    }
+
+    $("#reloadButton").addEventListener("click", loadWorks);
+    $("#searchInput").addEventListener("input", render);
+    loadWorks();
+  </script>
+</body>
+</html>
