@@ -51,3 +51,17 @@
 - 尚待測試：實際色值、紙紋強度、裝飾位置及留白比例。
 
 這是使用者選定的背景方向 A，尚未代表最終色彩參數已定稿。
+
+
+## 2026-12-05 執行紀錄
+
+使用者要求將編號 1、2、3 跑完。本次採用 STYLE-01 草案方向 A（暖奶油米色紙感、高寫實手繪），產出：
+
+- `styled_images/1_銷魂鴨肉飯_styled_v01.png`
+- `styled_images/2_滷肉飯便當_styled_v01.png`
+- `styled_images/3_炸雞腿飯_styled_v01.png`
+- `final_posters/1_銷魂鴨肉飯_poster_v01.png`
+- `final_posters/2_滷肉飯便當_poster_v01.png`
+- `final_posters/3_炸雞腿飯_poster_v01.png`
+
+風格化圖片不含文字。海報繁體中文以 Noto Serif TC（標題、副標）與 Noto Sans TC（短文）獨立排版，並逐字對照 `poster_copy` v01。STYLE-01 的筆觸與版面細節仍可視為草案，但這三件已依要求輸出。
