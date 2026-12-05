@@ -7,9 +7,9 @@
       "food_name": "銷魂鴨肉飯",
       "source_filename": "1_銷魂鴨肉飯.jpg",
       "title": "銷魂鴨肉飯",
-      "status": "copy_draft",
+      "status": "style_pending",
       "created_at": "2026-12-05",
-      "style_id": "STYLE-UNCONFIRMED",
+      "style_id": "STYLE-01",
       "copy_version": "v01",
       "styled_image_version": "",
       "poster_version": "",
@@ -17,7 +17,7 @@
       "copy_file": "poster_copy/1_銷魂鴨肉飯_copy_v01.md",
       "styled_image": "",
       "poster_file": "",
-      "notes": "已自動擷取檔名編號及食物名稱，文案草稿已建立；固定風格待使用者確認"
+      "notes": "已選高寫實手繪方向及重新設計插畫背景；STYLE-01 規格草案待進一步確認。尚未產生試驗圖或正式海報。"
     }
   ]
 }
