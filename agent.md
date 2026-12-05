@@ -404,8 +404,8 @@ background:
   source_background: remove_or_replace
   treatment: newly_designed_illustrated_background
   visual_priority: secondary_to_food
-  color_palette: pending
-  texture: pending
+  color_palette: warm_cream_beige
+  texture: subtle_warm_paper_grain
 rendering:
   realism: high
   brushwork: subtle_visible_hand_painted
