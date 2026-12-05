@@ -1,9 +1,9 @@
 # FOOD POSTER AGENT｜專案執行規格
 
 > 專案代號：Food Poster Studio  
-> 專案版本：0.3.0  
+> 專案版本：0.4.0  
 > 工作流程：照片檔名解析 → AI 文案 → 照片風格轉換 → 海報合成  
-> 固定視覺風格：待使用者確認
+> 固定視覺風格：STYLE-01 草案（方向已選，細節待確認）
 
 ## 1. 專案目標
 
@@ -62,6 +62,7 @@
     ├── original_photos/
     ├── poster_copy/
     ├── styled_images/
+    ├── style_tests/
     └── final_posters/
 
 | 資料夾 | 用途 | 命名範例 |
@@ -243,28 +244,145 @@ flowchart TD
 7. 最終輸出至 `final_posters/`，格式為 PNG。
 8. 記錄海報版本、style_id、文案版本及風格化圖片版本。
 
-## 9. 固定風格規格（待使用者確認）
+## 9. 固定風格規格：STYLE-01 高寫實手繪美食插畫（草案）
+
+> 狀態：`DRAFT / PENDING_USER_APPROVAL`  
+> 適用起始作品：P0001 銷魂鴨肉飯  
+> 使用者已選方向：A. 高寫實手繪美食插畫  
+> 背景處理：保留食物主體與主要餐具，重新設計插畫背景  
+> 重要：這份規格是風格草案，不代表風格已定稿。任何測試圖都只能放在測試用途，不得標記為最終海報。
+
+### 9.1 核心風格定位
+
+建立一套可套用於不同餐點的「高寫實手繪美食插畫」視覺語言。完成品應同時具備：
+
+- **高度可辨識的食物外觀**：盡可能忠實保留原照片的食物種類、形狀、份量、堆疊方式、配色與擺盤。
+- **真實手繪媒材感**：呈現細緻、自然、有層次的手繪筆觸與色彩堆疊，不可只是套用模糊的油畫／水彩濾鏡。
+- **編輯式美食插畫質感**：整體精緻、成熟、具有美食雜誌或高級食譜插畫的完成度。
+- **跨作品一致性**：不同餐點可以保留各自的食物顏色，但筆觸、寫實程度、光影邏輯、背景設計品質與細節密度應一致。
+
+### 9.2 圖片轉換規則
+
+**必須保留：**
+
+1. 原照片中的主要食物本體、可辨識的配料、食物份量及相對位置。
+2. 主要餐具及有辨識度的器皿花紋、形狀與顏色。
+3. 食物本身的自然色澤、醬汁、脆皮、米粒、肉類纖維等可見質感。
+4. 重要的視角與主體比例；除非使用者要求，不可把俯視角任意改成側視角。
+5. 原圖可直接觀察到的特徵；不可自行添加照片中沒有的食材、裝飾或品牌標誌。
+
+**可以重新設計：**
+
+1. 原照片的桌面、牆面、雜物及非必要背景。
+2. 主體周圍的留白、背景色塊、插畫紋理及少量裝飾性圖形。
+3. 光影的藝術化呈現，但不能改變食物原本的顏色判讀或使食物看起來像另一道料理。
+
+**背景處理：**
+
+- 食物與主要餐具作為保留主體，與原照片背景分離後重新構圖。
+- 新背景必須是插畫設計，不可複製原照片桌面，也不可生成看似真實但沒有來源的餐廳場景。
+- 背景視覺層級必須低於食物主體，不得搶走視線。
+- 背景主色、紋理、裝飾密度及是否使用紙張質感仍待使用者確認。
+- 主體邊緣需乾淨自然，不可出現白邊、光暈、鋸齒、殘留原背景或不合理的切割痕跡。
+
+### 9.3 手繪質感與寫實程度
+
+- 以高寫實為主，讓觀者第一眼仍能辨認出原始餐點。
+- 細節需足以呈現不同食材的質地，但避免過度銳利、塑膠感或 3D 渲染感。
+- 筆觸應可感知但克制；不可用粗糙筆刷遮蔽食物辨識細節。
+- 光影需有體積感，避免整體平塗或過度卡通化。
+- 不預先限定為水彩、油畫、粉彩或壓克力；媒材混合方式需經測試後再定稿。
+
+### 9.4 P0001 銷魂鴨肉飯的主體保留參考
+
+依照 `original_photos/1_銷魂鴨肉飯.jpg`，測試時須注意：
+
+- 保留藍白花紋碗的形狀、花紋及藍白配色。
+- 保留白飯、深色鴨肉、綠色切片配菜，以及畫面前方的金黃色配料之相對位置與份量。
+- 不得自行判定金黃色配料的確切名稱；除非使用者補充，文案與圖像描述均以外觀描述為準。
+- 保留照片中食物集中在碗內的構圖特色，但可讓碗與食物主體在新背景上更清楚地呈現。
+- 重新設計背景時不得新增店面、廚房、品牌、招牌或其他未提供的故事場景。
+
+### 9.5 禁止事項（Negative Constraints）
+
+- 不可把餐點改成另一種料理。
+- 不可新增或刪除主要食材、配料、餐具或食物份量。
+- 不可把手繪風格做成卡通、動漫、扁平圖示或明顯 3D 渲染。
+- 不可保留原照片雜亂桌面，除非使用者之後指定要保留。
+- 不可生成虛構店家標誌、品牌、價格、招牌或可讀文字。
+- 不可用生成式圖片文字代替最後的正式排版；海報文字原則上由排版工具後製加入。
+- 不可把試驗圖放入 `final_posters/` 或將作品狀態標記為 `poster_ready`。
+
+### 9.6 試驗稿管理
+
+風格確認期間的圖片是「風格測試稿」，不是正式海報：
+
+- 測試輸出建議放在 `style_tests/STYLE-01/`。
+- 檔名建議：`P0001_STYLE-01_test_v01.png`、`P0001_STYLE-01_test_v02.png`。
+- 每個測試版本都需記錄改動項目，例如筆觸、色彩、主體保留、背景設計。
+- 使用者比較並明確確認後，才將規格狀態改為 `APPROVED`，並可供正式作品套用。
+- 通過風格測試不代表海報完成；測試稿不得當作最終 PNG 海報。
+- 正式風格化中間圖片保存至 `styled_images/`；最終海報只保存於 `final_posters/`。
+
+### 9.7 尚待確認的風格細節
+
+| 項目 | 暫定方向 | 狀態 |
+|---|---|---|
+| 藝術方向 | 高寫實手繪美食插畫 | 已選 |
+| 主體處理 | 保留食物與主要餐具 | 已選 |
+| 背景處理 | 移除原背景，重新設計插畫背景 | 已選 |
+| 筆觸媒材 | 細緻自然、克制可見 | 待測試 |
+| 寫實程度 | 高寫實、避免卡通化 | 已選方向 |
+| 色彩系統 | 保留食物真實色彩，背景配色待定 | 待確認 |
+| 背景色與紋理 | 尚未指定 | 待確認 |
+| 光影 | 有體積感、自然柔和 | 待測試 |
+| 裝飾元素 | 克制、不搶主體 | 待確認 |
+| 海報版面 | 尚未決定 | 待確認 |
+| 字體與字級 | 尚未決定 | 待確認 |
+| 長寬比例與解析度 | 尚未決定 | 待確認 |
+| 正式輸出 | PNG | 已確認 |
+
+### 9.8 機器可讀設定草案
 
 ```yaml
-style_id: STYLE-UNCONFIRMED
-status: pending_user_confirmation
-art_direction: realistic_hand_drawn_food_illustration
-medium_texture: pending
-realism_level: pending
-color_palette: pending
-lighting: pending
-background: pending
-food_subject_preservation: high
-image_composition: pending
-poster_layout: pending
-typography: pending
-decorative_elements: pending
-aspect_ratio: pending
-pixel_dimensions: pending
-output_format: PNG
+style_id: STYLE-01
+style_name: 高寫實手繪美食插畫
+status: DRAFT
+approval_required: true
+reference_work: P0001
+art_direction: realistic_hand_drawn_food_editorial_illustration
+subject_policy:
+  preserve_food_identity: true
+  preserve_major_ingredients: true
+  preserve_main_tableware: true
+  preserve_food_quantity_and_arrangement: true
+  allow_background_redesign: true
+background:
+  source_background: remove_or_replace
+  treatment: newly_designed_illustrated_background
+  visual_priority: secondary_to_food
+  color_palette: pending
+  texture: pending
+rendering:
+  realism: high
+  brushwork: subtle_visible_hand_painted
+  lighting: dimensional_soft_natural
+  avoid_cartoon: true
+  avoid_3d_render: true
+typography:
+  generated_in_image: false
+  added_during_poster_layout: true
+poster:
+  layout: pending
+  aspect_ratio: pending
+  pixel_dimensions: pending
+output:
+  styled_image: PNG
+  final_poster: PNG
+test_policy:
+  test_directory: style_tests/STYLE-01/
+  test_is_final_poster: false
 ```
-
-目前的 `realistic_hand_drawn_food_illustration` 只代表整體方向，不是已完成的固定風格。
 
 ## 10. works.json 作品索引格式
 
