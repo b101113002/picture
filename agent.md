@@ -1,7 +1,7 @@
 # FOOD POSTER AGENT｜專案執行規格
 
 > 專案代號：Food Poster Studio  
-> 專案版本：0.4.0  
+> 專案版本：0.5.0  
 > 工作流程：照片檔名解析 → AI 文案 → 照片風格轉換 → 海報合成  
 > 固定視覺風格：STYLE-01 草案（方向已選，細節待確認）
 
@@ -235,13 +235,13 @@ flowchart TD
 
 ## 8. 海報合成規則
 
-1. 使用 `styled_images/` 中通過檢查的圖片。
+1. 使用 `styled_images/` 中通過檢查的無文字插畫底圖。
 2. 使用 `poster_copy/` 中已確認的文案版本。
 3. 依固定版面規格配置主標、副標、短文及必要資訊。
 4. 文字不得遮擋主要食物細節。
 5. 不得在合成時擅自更改已確認文案。
-6. 建議先完成圖片構圖，再以排版工具加入文字，避免生成模型產生錯字。
-7. 最終輸出至 `final_posters/`，格式為 PNG。
+6. 必須先完成無文字圖片，再以獨立排版工具加入繁體中文；嚴禁要求圖片生成模型直接繪製海報文字。
+7. 逐字核對核准文案與實際渲染字形，檢查繁簡、錯漏字、缺字方框及裁切；文字 QA 通過後才可輸出至 `final_posters/`，格式為 PNG。
 8. 記錄海報版本、style_id、文案版本及風格化圖片版本。
 
 ## 9. 固定風格規格：STYLE-01 高寫實手繪美食插畫（草案）
@@ -342,7 +342,50 @@ flowchart TD
 | 長寬比例與解析度 | 尚未決定 | 待確認 |
 | 正式輸出 | PNG | 已確認 |
 
-### 9.8 機器可讀設定草案
+### 9.8 繁體中文字準確性與排版規則（重要）
+
+本專案必須確保海報中的繁體中文正確、可讀、可核對。**不得依賴圖片生成模型直接繪製中文文字。**
+
+#### 強制工作方式
+
+1. 風格轉換階段只生成「無文字插畫底圖」：圖片內禁止出現任何文字、字母、數字、標誌、假字、浮水印或類似排版的符號。
+2. 主標題、副標題、內文、價格、店名等文字，一律在圖片生成完成後透過獨立排版階段加入。
+3. 排版文字的唯一來源是 `poster_copy/{編號}_{食物名稱}_copy_vXX.md` 中經使用者確認的文字。不得憑記憶重打、擅自改寫或從圖片生成結果擷取文字。
+4. 排版系統必須使用有完整繁體中文字形的字型。可優先測試 Noto Sans TC 或 Noto Serif TC；實際使用前必須確認排版執行環境能載入該字型，且所有文案字元都能正確顯示。
+5. 字型尚未決定時，字型名稱保持待確認；不可使用缺字的字型或未經檢查的系統 fallback 直接輸出成品。
+6. 正式輸出 PNG 前，將排版後圖片放大檢查所有文字，逐字對照核准文案，確認沒有簡體字混入、錯別字、漏字、重複字、亂碼、缺字方框、筆畫黏連或文字被裁切。
+7. 必須同時檢查文字資料來源及實際視覺輸出：程式內文字字串與核准文案完全一致，且實際渲染圖中的字形清楚可辨。
+8. 若無法確認中文字形或排版正確，狀態必須標記為 `needs_review`，不得標記為 `poster_ready`。
+
+#### P0001 文案鎖定字串
+
+以下字串只作目前文案 v01 的排版來源；若使用者修改文案，必須以新核准版本為準：
+
+- 主標題：銷魂鴨肉飯
+- 副標題：鴨香層疊，醬色誘人
+- 海報短文：鴨肉鋪展在飽滿白飯上，深色醬汁沿著米粒流轉，再以清爽瓜片點綴。簡單一碗，交織濃郁與清新的視覺層次。
+
+#### 機器可讀文字設定
+
+```yaml
+typography:
+  image_model_text: forbidden
+  render_text_separately: true
+  source_of_truth: poster_copy
+  language: zh-Hant
+  font_family: pending_user_approval
+  candidate_fonts:
+    - Noto Sans TC
+    - Noto Serif TC
+  verify_glyph_coverage: required
+  compare_rendered_text_to_source: required
+  visual_proofreading: required
+  allow_simplified_chinese: false
+  allow_garbled_or_missing_glyphs: false
+  poster_ready_requires_text_qa: true
+```
+
+### 9.9 機器可讀設定草案
 
 ```yaml
 style_id: STYLE-01
@@ -371,6 +414,12 @@ rendering:
   avoid_3d_render: true
 typography:
   generated_in_image: false
+  render_text_separately: true
+  source_of_truth: poster_copy
+  language: zh-Hant
+  font_family: pending_user_approval
+  verify_glyph_coverage: required
+  visual_proofreading: required
   added_during_poster_layout: true
 poster:
   layout: pending
