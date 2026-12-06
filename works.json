@@ -19,11 +19,9 @@
       "poster_file": "final_posters/1_銷魂鴨肉飯_poster_v02.png",
       "notes": "v02：已轉正、加入餐點名稱名牌與設計元素（LAYOUT-01）；自動 QA 20/20 通過並已目視核對。v01 保留於 previous_versions。",
       "previous_versions": {
-        "styled_image": "styled_images/1_銷魂鴨肉飯_styled_v01.png",
-        "poster_file": "final_posters/1_銷魂鴨肉飯_poster_v01.png",
         "styled_image_version": "v01",
         "poster_version": "v01",
-        "note": "v01 為未轉正、無版面設計的舊版，保留供比較，不覆寫。"
+        "note": "v01 生成圖與海報已移除（未轉正、無版面設計），可由 git 歷史還原。"
       },
       "straightened_photo": "straightened_photos/1_銷魂鴨肉飯_straight_v01.png",
       "straighten_version": "v01",
@@ -86,11 +84,9 @@
       "poster_file": "final_posters/2_滷肉飯便當_poster_v02.png",
       "notes": "v02：已轉正、加入餐點名稱名牌與設計元素（LAYOUT-01）；自動 QA 20/20 通過並已目視核對。v01 保留於 previous_versions。",
       "previous_versions": {
-        "styled_image": "styled_images/2_滷肉飯便當_styled_v01.png",
-        "poster_file": "final_posters/2_滷肉飯便當_poster_v01.png",
         "styled_image_version": "v01",
         "poster_version": "v01",
-        "note": "v01 為未轉正、無版面設計的舊版，保留供比較，不覆寫。"
+        "note": "v01 生成圖與海報已移除（未轉正、無版面設計），可由 git 歷史還原。"
       },
       "straightened_photo": "straightened_photos/2_滷肉飯便當_straight_v01.png",
       "straighten_version": "v01",
@@ -149,11 +145,9 @@
       "poster_file": "final_posters/3_炸雞腿飯_poster_v02.png",
       "notes": "v02：已轉正、加入餐點名稱名牌與設計元素（LAYOUT-01）；自動 QA 20/20 通過並已目視核對。v01 保留於 previous_versions。",
       "previous_versions": {
-        "styled_image": "styled_images/3_炸雞腿飯_styled_v01.png",
-        "poster_file": "final_posters/3_炸雞腿飯_poster_v01.png",
         "styled_image_version": "v01",
         "poster_version": "v01",
-        "note": "v01 為未轉正、無版面設計的舊版，保留供比較，不覆寫。"
+        "note": "v01 生成圖與海報已移除（未轉正、無版面設計），可由 git 歷史還原。"
       },
       "straightened_photo": "straightened_photos/3_炸雞腿飯_straight_v01.png",
       "straighten_version": "v01",
