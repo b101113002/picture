@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "works": [
     {
       "id": "P0001",
@@ -11,13 +11,62 @@
       "created_at": "2026-12-05",
       "style_id": "STYLE-01",
       "copy_version": "v01",
-      "styled_image_version": "v01",
-      "poster_version": "v01",
+      "styled_image_version": "v02",
+      "poster_version": "v02",
       "original_photo": "original_photos/1_銷魂鴨肉飯.jpg",
       "copy_file": "poster_copy/1_銷魂鴨肉飯_copy_v01.md",
-      "styled_image": "styled_images/1_銷魂鴨肉飯_styled_v01.png",
-      "poster_file": "final_posters/1_銷魂鴨肉飯_poster_v01.png",
-      "notes": "依 STYLE-01 草案方向 A 完成風格化與海報。文字以 Noto Serif TC／Noto Sans TC 獨立排版，逐字對照文案 v01。"
+      "styled_image": "styled_images/1_銷魂鴨肉飯_styled_v02.png",
+      "poster_file": "final_posters/1_銷魂鴨肉飯_poster_v02.png",
+      "notes": "v02：已轉正、加入餐點名稱名牌與設計元素（LAYOUT-01）；自動 QA 20/20 通過並已目視核對。v01 保留於 previous_versions。",
+      "previous_versions": {
+        "styled_image": "styled_images/1_銷魂鴨肉飯_styled_v01.png",
+        "poster_file": "final_posters/1_銷魂鴨肉飯_poster_v01.png",
+        "styled_image_version": "v01",
+        "poster_version": "v01",
+        "note": "v01 為未轉正、無版面設計的舊版，保留供比較，不覆寫。"
+      },
+      "straightened_photo": "straightened_photos/1_銷魂鴨肉飯_straight_v01.png",
+      "straighten_version": "v01",
+      "layout_id": "LAYOUT-01",
+      "straighten": {
+        "method": "bowl_ellipse_to_circle",
+        "ellipse_orig_px": [
+          537.7,
+          801.3,
+          1148.0,
+          1189.3,
+          13.2
+        ],
+        "ellipse_ratio_before": 0.9653,
+        "circle_center_styled": [
+          438.6,
+          629.4
+        ],
+        "circle_diameter_styled": 927.4,
+        "params_measured_on": "original_photos 1108x1477；styled 以 0.7798 縮放套用",
+        "applied_to": [
+          "straightened_photos/1_銷魂鴨肉飯_straight_v01.png",
+          "styled_images/1_銷魂鴨肉飯_styled_v02.png"
+        ],
+        "pixel_content_changed": false
+      },
+      "layout": {
+        "window_shape": "circle",
+        "accent": "#1f3b73",
+        "seal_number": 1
+      },
+      "poster_qa": {
+        "passed": true,
+        "failures": [],
+        "metrics": {
+          "title_px": 128,
+          "title_width_ratio": 0.567,
+          "body_lines": 2,
+          "body_bottom_y": 1596,
+          "accent": "#1f3b73",
+          "window": "circle"
+        }
+      }
     },
     {
       "id": "P0002",
@@ -29,13 +78,58 @@
       "created_at": "2026-12-05",
       "style_id": "STYLE-01",
       "copy_version": "v01",
-      "styled_image_version": "v01",
-      "poster_version": "v01",
+      "styled_image_version": "v02",
+      "poster_version": "v02",
       "original_photo": "original_photos/2_滷肉飯便當.jpg",
       "copy_file": "poster_copy/2_滷肉飯便當_copy_v01.md",
-      "styled_image": "styled_images/2_滷肉飯便當_styled_v01.png",
-      "poster_file": "final_posters/2_滷肉飯便當_poster_v01.png",
-      "notes": "檔名解析為 P0002。手寫痕跡未入文案，風格化時已移除。海報文字獨立排版。"
+      "styled_image": "styled_images/2_滷肉飯便當_styled_v02.png",
+      "poster_file": "final_posters/2_滷肉飯便當_poster_v02.png",
+      "notes": "v02：已轉正、加入餐點名稱名牌與設計元素（LAYOUT-01）；自動 QA 20/20 通過並已目視核對。v01 保留於 previous_versions。",
+      "previous_versions": {
+        "styled_image": "styled_images/2_滷肉飯便當_styled_v01.png",
+        "poster_file": "final_posters/2_滷肉飯便當_poster_v01.png",
+        "styled_image_version": "v01",
+        "poster_version": "v01",
+        "note": "v01 為未轉正、無版面設計的舊版，保留供比較，不覆寫。"
+      },
+      "straightened_photo": "straightened_photos/2_滷肉飯便當_straight_v01.png",
+      "straighten_version": "v01",
+      "layout_id": "LAYOUT-01",
+      "straighten": {
+        "method": "tray_rotate",
+        "rotation_ccw_deg": 4.5,
+        "estimated_tilt_range_deg": [
+          3.7,
+          4.9
+        ],
+        "content_center_styled": [
+          475.9,
+          608.1
+        ],
+        "params_measured_on": "original_photos 1108x1477；styled 以 0.7798 縮放套用",
+        "applied_to": [
+          "straightened_photos/2_滷肉飯便當_straight_v01.png",
+          "styled_images/2_滷肉飯便當_styled_v02.png"
+        ],
+        "pixel_content_changed": false
+      },
+      "layout": {
+        "window_shape": "rounded",
+        "accent": "#385030",
+        "seal_number": 2
+      },
+      "poster_qa": {
+        "passed": true,
+        "failures": [],
+        "metrics": {
+          "title_px": 128,
+          "title_width_ratio": 0.567,
+          "body_lines": 3,
+          "body_bottom_y": 1632,
+          "accent": "#385030",
+          "window": "rounded"
+        }
+      }
     },
     {
       "id": "P0003",
@@ -47,13 +141,62 @@
       "created_at": "2026-12-05",
       "style_id": "STYLE-01",
       "copy_version": "v01",
-      "styled_image_version": "v01",
-      "poster_version": "v01",
+      "styled_image_version": "v02",
+      "poster_version": "v02",
       "original_photo": "original_photos/3_炸雞腿飯.jpg",
       "copy_file": "poster_copy/3_炸雞腿飯_copy_v01.md",
-      "styled_image": "styled_images/3_炸雞腿飯_styled_v01.png",
-      "poster_file": "final_posters/3_炸雞腿飯_poster_v01.png",
-      "notes": "檔名解析為 P0003。未把被遮住的米飯份量寫成可觀察事實。海報文字獨立排版。"
+      "styled_image": "styled_images/3_炸雞腿飯_styled_v02.png",
+      "poster_file": "final_posters/3_炸雞腿飯_poster_v02.png",
+      "notes": "v02：已轉正、加入餐點名稱名牌與設計元素（LAYOUT-01）；自動 QA 20/20 通過並已目視核對。v01 保留於 previous_versions。",
+      "previous_versions": {
+        "styled_image": "styled_images/3_炸雞腿飯_styled_v01.png",
+        "poster_file": "final_posters/3_炸雞腿飯_poster_v01.png",
+        "styled_image_version": "v01",
+        "poster_version": "v01",
+        "note": "v01 為未轉正、無版面設計的舊版，保留供比較，不覆寫。"
+      },
+      "straightened_photo": "straightened_photos/3_炸雞腿飯_straight_v01.png",
+      "straighten_version": "v01",
+      "layout_id": "LAYOUT-01",
+      "straighten": {
+        "method": "bowl_ellipse_to_circle",
+        "ellipse_orig_px": [
+          619.5,
+          817.8,
+          1017.6,
+          1294.7,
+          8.4
+        ],
+        "ellipse_ratio_before": 0.786,
+        "circle_center_styled": [
+          636.9,
+          660.4
+        ],
+        "circle_diameter_styled": 1009.6,
+        "params_measured_on": "original_photos 1108x1477；styled 以 0.7798 縮放套用",
+        "applied_to": [
+          "straightened_photos/3_炸雞腿飯_straight_v01.png",
+          "styled_images/3_炸雞腿飯_styled_v02.png"
+        ],
+        "pixel_content_changed": false
+      },
+      "layout": {
+        "window_shape": "circle",
+        "accent": "#5b2f35",
+        "seal_number": 3
+      },
+      "poster_qa": {
+        "passed": true,
+        "failures": [],
+        "metrics": {
+          "title_px": 128,
+          "title_width_ratio": 0.452,
+          "body_lines": 3,
+          "body_bottom_y": 1627,
+          "accent": "#5b2f35",
+          "window": "circle"
+        }
+      }
     }
   ]
 }
